@@ -19,6 +19,14 @@ export default defineConfig(({ mode }) => ({
       "@": path.resolve(__dirname, "./src"),
     },
   },
+  build: {
+    rollupOptions: {
+      input: {
+        portfolio: path.resolve(__dirname, "index.html"),
+        driftAway: path.resolve(__dirname, "drift-away/index.html"),
+      },
+    },
+  },
   // base: '/poolshark.github.io/'
   base: '/'
 }));

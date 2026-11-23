@@ -12,6 +12,13 @@ dist
 dist-ssr
 *.local
 
+# Private Drift Away files and Worker credentials
+/drift-away-service/.dev.vars*
+/drift-away-service/.wrangler/
+/drift-away-service/assets/*
+!/drift-away-service/assets/.assetsignore
+!/drift-away-service/assets/placeholder.wav
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

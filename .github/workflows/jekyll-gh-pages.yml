@@ -24,6 +24,8 @@ jobs:
 
       - name: Vite GitHub Pages Deployer
         uses: skywarth/vite-github-pages-deployer@v1.5.0
+        env:
+          VITE_DRIFT_AWAY_API_URL: ${{ vars.DRIFT_AWAY_API_URL }}
         with:
           public_base_path: /
           build_path: ./dist

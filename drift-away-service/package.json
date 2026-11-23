@@ -1,0 +1,18 @@
+{
+  "name": "drift-away-service",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "demo": "wrangler dev --ip localhost --var SITE_ORIGIN:http://localhost:8080 --var LOCAL_DEMO:true --var PAGE_PASSWORD:drift-away-demo --var SESSION_SECRET:\"$(openssl rand -hex 32)\"",
+    "prepare-sunset": "node prepare-sunset.mjs",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261121.1",
+    "sharp": "0.35.5",
+    "typescript": "5.9.3",
+    "wrangler": "4.166.0"
+  }
+}

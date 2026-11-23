@@ -1,0 +1,28 @@
+name = "drift-away"
+main = "worker.ts"
+compatibility_date = "2026-11-22"
+workers_dev = true
+preview_urls = false
+
+[build]
+command = "npm run prepare-sunset"
+watch_dir = "./assets"
+
+[vars]
+SITE_ORIGIN = "https://poolshark.github.io"
+
+[assets]
+directory = "./assets"
+binding = "ASSETS"
+run_worker_first = true
+
+[observability]
+enabled = false
+
+[[ratelimits]]
+name = "LOGIN_LIMIT"
+namespace_id = "1741831"
+
+[ratelimits.simple]
+limit = 8
+period = 60
