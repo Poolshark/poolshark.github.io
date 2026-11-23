@@ -19,31 +19,21 @@ function readSession(): Session | null {
   return null;
 }
 
-function Login({ onLogin }: { onLogin: (session: Session) => void }) {
+function Login({
+  onSubmit,
+  busy,
+  error,
+}: {
+  onSubmit: (password: string) => void;
+  busy: boolean;
+  error: string;
+}) {
   const [showPassword, setShowPassword] = useState(false);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
 
-  async function submit(event: FormEvent<HTMLFormElement>) {
+  function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!apiOrigin || busy) return;
-    const password = String(new FormData(event.currentTarget).get("password") ?? "");
-    setBusy(true);
-    setError("");
-
-    try {
-      onLogin(await signIn(password));
-    } catch (cause) {
-      if (cause instanceof ApiError && cause.status === 401) {
-        setError("Das Passwort stimmt nicht.");
-      } else if (cause instanceof ApiError && cause.status === 429) {
-        setError("Zu viele Versuche. Warte bitte einen Moment.");
-      } else {
-        setError("Die Anmeldung ist gerade nicht möglich. Versuch es bitte später.");
-      }
-    } finally {
-      setBusy(false);
-    }
+    onSubmit(String(new FormData(event.currentTarget).get("password") ?? ""));
   }
 
   return (
@@ -88,6 +78,9 @@ function Login({ onLogin }: { onLogin: (session: Session) => void }) {
 export function DriftAway() {
   const [session, setSession] = useState(readSession);
   const [notice, setNotice] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const signingIn = useRef(false);
   const greeting = useRef<HTMLHeadingElement>(null);
 
   const updateSession = useCallback((value: Session | null) => {
@@ -99,6 +92,47 @@ export function DriftAway() {
       // Updating the in-memory session is enough to keep the page usable.
     }
   }, []);
+
+  const attemptSignIn = useCallback(async (password: string) => {
+    if (signingIn.current) return;
+    signingIn.current = true;
+    setBusy(true);
+    setError("");
+
+    try {
+      const value = await signIn(password);
+      setNotice("");
+      updateSession(value);
+    } catch (cause) {
+      if (cause instanceof ApiError && cause.status === 401) {
+        setError("Das Passwort stimmt nicht.");
+      } else if (cause instanceof ApiError && cause.status === 429) {
+        setError("Zu viele Versuche. Warte bitte einen Moment.");
+      } else {
+        setError("Die Anmeldung ist gerade nicht möglich. Versuch es bitte später.");
+      }
+    } finally {
+      signingIn.current = false;
+      setBusy(false);
+    }
+  }, [updateSession]);
+
+  useEffect(() => {
+    function signInFromLink() {
+      const url = new URL(window.location.href);
+      const password = new URLSearchParams(url.hash.slice(1)).get("password");
+      if (password === null) return;
+
+      // The fragment stays in the browser. Remove it before attempting sign-in.
+      url.hash = "";
+      window.history.replaceState(window.history.state, "", url);
+      if (password && apiOrigin && !session) void attemptSignIn(password);
+    }
+
+    signInFromLink();
+    window.addEventListener("hashchange", signInFromLink);
+    return () => window.removeEventListener("hashchange", signInFromLink);
+  }, [attemptSignIn, session]);
 
   const expire = useCallback(() => {
     updateSession(null);
@@ -135,12 +169,7 @@ export function DriftAway() {
         <div className="scene-grid">
           <h1 className="song-title">drift <em>away</em></h1>
           <section className="panel" aria-label={session ? "Wiedergabe, Songtext und Download" : "Anmeldung"}>
-            {!session && (
-              <Login onLogin={(value) => {
-                setNotice("");
-                updateSession(value);
-              }} />
-            )}
+            {!session && <Login onSubmit={attemptSignIn} busy={busy} error={error} />}
             {session && (
               <>
                 <Player session={session} greeting={greeting} />
