@@ -54,8 +54,7 @@ const styles = StyleSheet.create({
     paddingVertical: 2.5,
     paddingHorizontal: 8,
   },
-  // Wide enough for values like "~39%" (32.6pt at this size)
-  highlightValue: { ...lh, fontFamily: "Space Grotesk", fontWeight: 700, fontSize: 12.5, color: color.accent, width: 36 },
+  highlightValue: { ...lh, fontFamily: "Space Grotesk", fontWeight: 700, fontSize: 12.5, color: color.accent, width: 28 },
   highlightLabel: { ...lh, fontSize: 7.8, color: color.body, flex: 1 },
 
   // Sections
@@ -318,13 +317,17 @@ export const CvDocument: React.FC<{ resume: Resume; date?: Date }> = ({ resume, 
           <View style={styles.section} wrap={false}>
             <SectionHeading title="Selected publications" />
             {selectedPubs.map((pub) => (
-              <Text key={pub.doi} style={styles.pub}>
+              <Text key={pub.doi ?? pub.isbn ?? pub.title} style={styles.pub}>
                 {`${shortAuthors(pub.authors)} (${pub.year}). `}
                 <Text style={styles.pubTitle}>{pub.title}</Text>
-                {`. ${pub.venue}${pub.type === "preprint" ? " (preprint)" : ""}. `}
-                <Link src={`https://doi.org/${pub.doi}`} style={styles.contactLink}>
-                  {`doi:${pub.doi}`}
-                </Link>
+                {`. ${pub.venue}${pub.type === "preprint" ? " (preprint)" : pub.type === "book" ? " (book)" : ""}. `}
+                {pub.doi ? (
+                  <Link src={`https://doi.org/${pub.doi}`} style={styles.contactLink}>
+                    {`doi:${pub.doi}`}
+                  </Link>
+                ) : (
+                  pub.isbn && `ISBN ${pub.isbn}`
+                )}
               </Text>
             ))}
             {otherPubs.length > 0 && (

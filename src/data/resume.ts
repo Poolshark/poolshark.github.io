@@ -54,9 +54,11 @@ export interface Publication {
   year: number;
   title: string;
   venue: string;
-  doi: string;
+  doi?: string;
+  isbn?: string; // books: shown instead of a DOI, linked to `url`
+  url?: string;
   firstAuthor?: boolean;
-  type?: 'preprint' | 'thesis';
+  type?: 'preprint' | 'thesis' | 'book';
   cv?: boolean; // listed under "Selected publications" in the PDF CV
 }
 
@@ -94,7 +96,7 @@ export const resume: Resume = {
   highlights: [
     { value: "15+", label: "Years building software" },
     { value: "7", label: "Years of research and university teaching" },
-    { value: "~39%", label: "Pre-tax earnings growth as centre manager" }
+    { value: "3", label: "Companies founded or co-founded" }
   ],
   about: [
     "I trained as an astrophysicist at the University of Vienna and worked there as a researcher and lecturer from 2013 to 2020, studying primordial planetary atmospheres and protostellar disks. Much of the work was computational. With colleagues in my research group, I developed an implicit numerical model that follows a protostellar disk over its lifetime using large timesteps, with an adaptive grid that keeps accuracy where it is needed. My first-author paper in Computer Physics Communications describes the model, which became the group's TAPIR code. I also taught lectures and tutorials for around 80 students, supervised five theses, and contributed to the proposals and reporting of the national research network Pathways to Habitability.",
@@ -359,6 +361,17 @@ export const resume: Resume = {
       doi: "10.2139/ssrn.6367417",
       firstAuthor: true,
       type: "preprint",
+      cv: true
+    },
+    {
+      // Catalogue record of the German National Library (DNB)
+      authors: "F. Ragossnig",
+      year: 2013,
+      title: "Teilchenbeschleunigung in Stoßwellen: Berechnung und numerische Methodik zur Beschleunigung kosmischer Strahlung (Particle acceleration in shock waves: calculation and numerical methods for the acceleration of cosmic rays)",
+      venue: "AV Akademikerverlag, Saarbrücken",
+      isbn: "978-3-639-47240-0",
+      url: "https://d-nb.info/1037675401",
+      type: "book",
       cv: true
     },
     {
