@@ -99,11 +99,11 @@ export const resume: Resume = {
 	publishedName: "Florian Ragossnig",
 	title: "Scientist | Technology Leader | Entrepreneur",
 	summary:
-		"Scientist, software engineer and entrepreneur with experience across research, technology leadership and business management. Seven years of computational astrophysics research and university teaching at the University of Vienna; more than 15 years of software development, including five as CTO of Codeversity. Co-founder of Heatscoring PRO, a live-scoring platform for professional sports competitions, and from 2005 to 2019 manager of a windsurfing and sailing centre in Greece. MSc degrees in Astrophysics and Artificial Intelligence.",
+		"Scientist, software engineer and entrepreneur with experience across research, technology leadership and business management. Seven years of computational astrophysics research and university teaching at the University of Vienna; more than 15 years of software development, including five as CTO of Codeversity. Founder of Heatscoring PRO, a live-scoring platform for professional sports competitions, and from 2005 to 2019 manager of a windsurfing and sailing centre in Greece. MSc degrees in Astrophysics and Artificial Intelligence.",
 	highlights: [
 		{ value: "15+", label: "Years building software" },
 		{ value: "7", label: "Years of research and university teaching" },
-		{ value: "3", label: "Companies founded or co-founded" },
+		{ value: "3", label: "Companies founded" },
 	],
 	about: [
 		"I trained as an astrophysicist at the University of Vienna and worked there as a researcher and lecturer from 2013 to 2020, studying primordial planetary atmospheres and protostellar disks. Much of the work was computational. With colleagues in my research group, I developed an implicit numerical model that follows a protostellar disk over its lifetime using large timesteps, with an adaptive grid that keeps accuracy where it is needed. My first-author paper in Computer Physics Communications describes the model, which became the group's TAPIR code. I also taught lectures and tutorials for around 80 students, supervised five theses, and contributed to the proposals and reporting of the national research network Pathways to Habitability.",
@@ -118,7 +118,7 @@ export const resume: Resume = {
 			context: "Founded in 2025",
 			summary:
 				"A commercial, multi-tenant SaaS platform for running professional sports competitions, from athlete registration to live scores on the broadcast.",
-			role: "Co-founder and lead engineer: product direction, technical architecture, customer acquisition, commercial discussions, onboarding and on-site event support.",
+			role: "Founder and lead engineer: product direction, technical architecture, customer acquisition, commercial discussions, onboarding and on-site event support.",
 			work: "Live judging and scoring with real-time synchronisation and offline-first judging; configurable scoring for five disciplines; brackets and rankings; athlete registration and payments; broadcast overlays and white-label deployments.",
 			outcome:
 				"Used at more than 20 events. The PWA and the Freestyle Pro Tour have been onboarded, and approximately 15 to 20 judges have used the platform.",
@@ -164,11 +164,11 @@ export const resume: Resume = {
 	],
 	experience: [
 		{
-			title: "Co-founder & Lead Engineer",
+			title: "Founder & Lead Engineer",
 			company: "Heatscoring PRO",
 			period: "2025 - Present",
 			description: [
-				"Co-founded a multi-tenant SaaS platform for judging and running professional sports competitions: used at more than 20 events, with the Professional Windsurfers Association (PWA) and the Freestyle Pro Tour onboarded and approximately 15 to 20 judges using it",
+				"Founded a multi-tenant SaaS platform for judging and running professional sports competitions: used at more than 20 events, with the Professional Windsurfers Association (PWA) and the Freestyle Pro Tour onboarded and approximately 15 to 20 judges using it",
 				"Lead product direction, customer acquisition, commercial discussions, pricing, onboarding and on-site event support; designed a revenue model combining event licensing, registration fees, maintenance and custom development",
 				"Built real-time scoring and broadcast feeds, offline-first judging, configurable scoring for five disciplines, brackets and rankings, athlete registration with Stripe Connect payments, and white-label deployments",
 			],
