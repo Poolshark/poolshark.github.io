@@ -18,7 +18,7 @@ const Contact: React.FC = () => {
             </div>
 
             <p className="mb-3 flex items-center justify-center gap-3 font-mono text-sm text-primary">
-              <span>04</span>
+              <span>06</span>
               <span aria-hidden="true" className="h-px w-8 bg-primary/50" />
               <span className="uppercase tracking-widest">Contact</span>
             </p>
@@ -26,8 +26,9 @@ const Contact: React.FC = () => {
               Let's <span className="tech-gradient">work together</span>
             </h2>
             <p className="mx-auto mt-5 max-w-xl leading-relaxed text-muted-foreground">
-              I'm currently open to new opportunities. Whether you have a question or just want to say hi,
-              I'll get back to you as soon as possible.
+              I'm open to roles and projects in engineering and technology leadership, scientific and innovation
+              consulting, research and programme management, business and operations management, and international
+              sport. If my background fits what you are working on, I'd be glad to hear from you.
             </p>
 
             <div className="mt-9 flex flex-col items-center gap-5">

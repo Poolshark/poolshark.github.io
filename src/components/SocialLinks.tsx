@@ -1,5 +1,5 @@
 import React from "react";
-import { siBluesky, siGithub } from "simple-icons";
+import { siBluesky, siGithub, siOrcid } from "simple-icons";
 import BrandIcon from "@/components/BrandIcon";
 import { resume } from "@/data/resume";
 import { cn } from "@/lib/utils";
@@ -27,6 +27,11 @@ const links = [
     label: "LinkedIn",
     href: resume.contact.linkedin,
     icon: <LinkedInIcon />,
+  },
+  {
+    label: "ORCID",
+    href: resume.contact.orcid,
+    icon: <BrandIcon icon={siOrcid} />,
   },
   {
     label: "Bluesky",

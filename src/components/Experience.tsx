@@ -15,10 +15,10 @@ const Experience: React.FC = () => {
     <section id="experience" className="py-24">
       <div className="container">
         <SectionHeading
-          index="01"
+          index="03"
           eyebrow="Experience"
-          title="Where I've been building"
-          description="From research software at the University of Vienna to leading engineering as a CTO and founding my own products."
+          title="Research, engineering and management"
+          description="Roles in academic research, software engineering and technology leadership, business management and international sport. Several ran in parallel."
         />
 
         <div className="relative max-w-4xl">

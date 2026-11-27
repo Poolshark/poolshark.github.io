@@ -54,7 +54,8 @@ const styles = StyleSheet.create({
     paddingVertical: 2.5,
     paddingHorizontal: 8,
   },
-  highlightValue: { ...lh, fontFamily: "Space Grotesk", fontWeight: 700, fontSize: 12.5, color: color.accent, width: 28 },
+  // Wide enough for values like "~39%" (32.6pt at this size)
+  highlightValue: { ...lh, fontFamily: "Space Grotesk", fontWeight: 700, fontSize: 12.5, color: color.accent, width: 36 },
   highlightLabel: { ...lh, fontSize: 7.8, color: color.body, flex: 1 },
 
   // Sections
@@ -99,6 +100,11 @@ const styles = StyleSheet.create({
   eduDescription: { ...lh, fontSize: 8.3, color: color.muted, marginTop: 0.5 },
   eduCompact: { ...lh, fontSize: 8.6, color: color.body, flex: 1, paddingRight: 12 },
   eduCompactDegree: { fontWeight: 600, color: color.ink },
+
+  // Publications
+  pub: { ...lh, fontSize: 8.3, marginBottom: 3 },
+  pubTitle: { fontWeight: 600, color: color.ink },
+  pubMore: { ...lh, fontSize: 8.3, color: color.muted, marginTop: 1 },
 
   // Languages
   languages: { flexDirection: "row", flexWrap: "wrap" },
@@ -156,12 +162,23 @@ export const CvDocument: React.FC<{ resume: Resume; date?: Date }> = ({ resume, 
     { label: contact.email, href: `mailto:${contact.email}` },
     ...(contact.phone ? [{ label: contact.phone, href: `tel:${contact.phone.replace(/[^\d+]/g, "")}` }] : []),
     ...(contact.location ? [{ label: contact.location }] : []),
-    ...[contact.website, contact.linkedin, contact.github]
+    ...[contact.website, contact.linkedin, contact.github, contact.orcid]
       .filter((link): link is string => Boolean(link))
       .map((link) => ({ label: prettyUrl(link), href: url(link) })),
   ];
 
   const keywords = [...resume.skills.flatMap((group) => group.skills), ...(resume.additionalSkills ?? [])];
+
+  // Selected (first-author) publications in full; the rest summarised in one line.
+  const selectedPubs = resume.publications.filter((pub) => pub.cv);
+  // Only further peer-reviewed papers; preprints and theses are not counted here.
+  const otherPubs = resume.publications.filter((pub) => !pub.cv && !pub.type);
+  // "Astronomy & Astrophysics 618, A19" -> "Astronomy & Astrophysics"
+  const otherVenues = [...new Set(otherPubs.map((pub) => pub.venue.replace(/\s+[\d(].*$/, "")))];
+  const shortAuthors = (authors: string) => {
+    const list = authors.split(", ");
+    return list.length > 3 ? `${list.slice(0, 2).join(", ")}, et al.` : authors;
+  };
 
   return (
     <Document
@@ -295,6 +312,28 @@ export const CvDocument: React.FC<{ resume: Resume; date?: Date }> = ({ resume, 
             </View>
           ))}
         </View>
+
+        {/* Selected publications */}
+        {selectedPubs.length > 0 && (
+          <View style={styles.section} wrap={false}>
+            <SectionHeading title="Selected publications" />
+            {selectedPubs.map((pub) => (
+              <Text key={pub.doi} style={styles.pub}>
+                {`${shortAuthors(pub.authors)} (${pub.year}). `}
+                <Text style={styles.pubTitle}>{pub.title}</Text>
+                {`. ${pub.venue}${pub.type === "preprint" ? " (preprint)" : ""}. `}
+                <Link src={`https://doi.org/${pub.doi}`} style={styles.contactLink}>
+                  {`doi:${pub.doi}`}
+                </Link>
+              </Text>
+            ))}
+            {otherPubs.length > 0 && (
+              <Text style={styles.pubMore}>
+                {`Co-author of ${otherPubs.length} further papers in ${otherVenues.join(", ")}.`}
+              </Text>
+            )}
+          </View>
+        )}
 
         {/* Languages */}
         {resume.languages.length > 0 && (

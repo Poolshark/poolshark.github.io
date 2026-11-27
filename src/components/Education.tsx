@@ -1,14 +1,76 @@
 import React from "react";
-import { GraduationCap } from "lucide-react";
-import { resume } from "@/data/resume";
+import { ArrowUpRight, GraduationCap } from "lucide-react";
+import { resume, type Publication } from "@/data/resume";
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
+
+const OWN_NAME = "F. Ragossnig";
+
+// Peer-reviewed papers first, then preprints, then theses; newest first within each group.
+const typeOrder = (publication: Publication) =>
+  publication.type === "thesis" ? 2 : publication.type === "preprint" ? 1 : 0;
+const publications = [...resume.publications].sort(
+  (a, b) => typeOrder(a) - typeOrder(b) || b.year - a.year
+);
+
+// Highlights my own name in the author list.
+const Authors: React.FC<{ authors: string }> = ({ authors }) => {
+  const [before, ...rest] = authors.split(OWN_NAME);
+  if (rest.length === 0) return <>{authors}</>;
+  return (
+    <>
+      {before}
+      <strong className="font-semibold text-foreground/90">{OWN_NAME}</strong>
+      {rest.join(OWN_NAME)}
+    </>
+  );
+};
+
+const Badge: React.FC<{ children: React.ReactNode; muted?: boolean }> = ({ children, muted }) => (
+  <span
+    className={
+      muted
+        ? "rounded-full border border-border px-2 py-0.5 text-xs text-muted-foreground"
+        : "rounded-full bg-primary/15 px-2 py-0.5 text-xs font-medium text-primary"
+    }
+  >
+    {children}
+  </span>
+);
+
+const PublicationItem: React.FC<{ publication: Publication }> = ({ publication }) => (
+  <li className="p-5 sm:p-6">
+    <div className="flex flex-wrap items-center gap-2">
+      <span className="font-mono text-xs text-muted-foreground">{publication.year}</span>
+      {publication.firstAuthor && <Badge>First author</Badge>}
+      {publication.type === "preprint" && <Badge muted>Preprint</Badge>}
+      {publication.type === "thesis" && <Badge muted>MSc thesis</Badge>}
+    </div>
+    <p className="mt-2 font-medium leading-snug text-foreground">{publication.title}</p>
+    <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+      <Authors authors={publication.authors} />
+    </p>
+    <p className="mt-1 text-sm text-muted-foreground">
+      <span className="italic">{publication.venue}</span>
+      {" · "}
+      <a
+        href={`https://doi.org/${publication.doi}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="font-mono text-primary underline-offset-4 hover:underline"
+      >
+        doi:{publication.doi}
+        <span className="sr-only"> (opens in a new tab)</span>
+      </a>
+    </p>
+  </li>
+);
 
 const Education: React.FC = () => {
   return (
     <section id="education" className="py-24">
       <div className="container">
-        <SectionHeading index="03" eyebrow="Education" title="Academic background" />
+        <SectionHeading index="05" eyebrow="Research & education" title="Research and education" />
 
         <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {resume.education.filter((edu) => !edu.cvOnly).map((edu, index) => (
@@ -31,6 +93,35 @@ const Education: React.FC = () => {
             </Reveal>
           ))}
         </ul>
+
+        <Reveal className="mt-16 max-w-4xl">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h3 className="font-display text-xl font-semibold md:text-2xl">Publications</h3>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Published as {resume.publishedName}.
+              </p>
+            </div>
+            {resume.contact.orcid && (
+              <a
+                href={`https://${resume.contact.orcid}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 self-start font-mono text-sm text-primary underline-offset-4 hover:underline sm:self-auto"
+              >
+                ORCID profile
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                <span className="sr-only">(opens in a new tab)</span>
+              </a>
+            )}
+          </div>
+
+          <ol className="mt-6 divide-y divide-border/60 rounded-2xl border border-border/70 bg-card/50 backdrop-blur-sm">
+            {publications.map((publication) => (
+              <PublicationItem key={publication.doi} publication={publication} />
+            ))}
+          </ol>
+        </Reveal>
       </div>
     </section>
   );

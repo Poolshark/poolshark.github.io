@@ -9,7 +9,7 @@ const Hero: React.FC = () => {
   const roles = resume.title.split("|").map((role) => role.trim());
 
   return (
-    <section id="about" className="relative isolate flex min-h-screen items-center overflow-hidden pb-16 pt-28">
+    <section id="top" className="relative isolate flex min-h-screen items-center overflow-hidden pb-16 pt-28">
       {/* Background: dot grid + colour glows */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <div className="bg-dot-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" />
@@ -79,7 +79,7 @@ const Hero: React.FC = () => {
       </div>
 
       <a
-        href="#experience"
+        href="#about"
         className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-xs uppercase tracking-widest text-muted-foreground transition-colors hover:text-primary lg:flex"
       >
         Scroll

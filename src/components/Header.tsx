@@ -6,9 +6,10 @@ import { cn } from "@/lib/utils";
 
 const navItems = [
   { href: "#about", label: "About" },
+  { href: "#work", label: "Work" },
   { href: "#experience", label: "Experience" },
-  { href: "#skills", label: "Skills" },
-  { href: "#education", label: "Education" },
+  { href: "#skills", label: "Expertise" },
+  { href: "#education", label: "Research" },
   { href: "#contact", label: "Contact" },
 ];
 
@@ -32,7 +33,7 @@ const Header: React.FC = () => {
       )}
     >
       <div className="container flex items-center justify-between">
-        <a href="#about" className="font-mono text-xl font-bold tech-gradient" aria-label="Flo Ragossnig, back to top">
+        <a href="#top" className="font-mono text-xl font-bold tech-gradient" aria-label="Flo Ragossnig, back to top">
           FR
         </a>
 

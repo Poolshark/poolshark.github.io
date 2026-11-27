@@ -1,5 +1,5 @@
 import React from "react";
-import { Brain, Cloud, LayoutTemplate, Orbit, Server, Users, type LucideIcon } from "lucide-react";
+import { Brain, Briefcase, Cloud, Code, Orbit, Users, type LucideIcon } from "lucide-react";
 import { resume, type SkillGroupId } from "@/data/resume";
 import { getBrandIcon } from "@/lib/brandIcons";
 import BrandIcon from "@/components/BrandIcon";
@@ -7,12 +7,12 @@ import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
 
 const groupIcons: Record<SkillGroupId, LucideIcon> = {
-  ai: Brain,
-  frontend: LayoutTemplate,
-  backend: Server,
-  cloud: Cloud,
-  leadership: Users,
   science: Orbit,
+  engineering: Code,
+  cloud: Cloud,
+  ai: Brain,
+  leadership: Users,
+  business: Briefcase,
 };
 
 const Skills: React.FC = () => {
@@ -24,10 +24,10 @@ const Skills: React.FC = () => {
       />
       <div className="container">
         <SectionHeading
-          index="02"
-          eyebrow="Skills"
-          title="What I work with"
-          description="The tools and disciplines I rely on day to day, grouped by where they show up in my work."
+          index="04"
+          eyebrow="Expertise"
+          title="Areas of expertise"
+          description="Methods, tools and responsibilities, grouped by the areas where they show up in my work."
         />
 
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

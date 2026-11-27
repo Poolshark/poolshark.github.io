@@ -7,7 +7,7 @@ const Footer: React.FC = () => {
   return (
     <footer className="border-t border-border/60 py-10">
       <div className="container flex flex-col items-center justify-between gap-4 md:flex-row">
-        <a href="#about" className="font-mono text-xl font-bold tech-gradient" aria-label="Back to top">
+        <a href="#top" className="font-mono text-xl font-bold tech-gradient" aria-label="Back to top">
           FR
         </a>
         <p className="text-sm text-muted-foreground">
